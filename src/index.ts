@@ -8,22 +8,11 @@ export async function startServer(): Promise<void> {
 
   const config = getServerConfig(isStdioMode);
 
-  // 如果没有设置 API token，输出提示信息但不退出
-  if (!config.yuqueApiToken) {
-    console.warn("No Yuque API token provided in environment. You can:");
-    console.warn("1. Set YUQUE_API_TOKEN in your .env file");
-    console.warn("2. Provide accessToken via query parameter: ?accessToken=your_token");
-    console.warn("Some API operations will fail without a valid token.");
-  }
-
   const server = new YuqueMcpServer(config.yuqueApiToken || "", config.yuqueApiBaseUrl);
 
   if (isStdioMode) {
-    console.log("Starting Yuque MCP Server in stdio mode...");
     const transport = new StdioServerTransport();
     await server.connect(transport);
-    // Display available tools in stdio mode
-    server.displayAvailableTools();
   } else {
     console.log(`Starting Yuque MCP Server in HTTP mode on port ${config.port}...`);
     await server.startHttpServer(config.port);

@@ -847,8 +847,6 @@ export class YuqueMcpServer {
         data: args,
       });
     };
-
-    Logger.log("Yuque MCP Server connected and ready to process requests");
   }
 
   // Display available tools to the console
